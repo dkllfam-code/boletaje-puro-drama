@@ -3,50 +3,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Puro Drama · Boletaje</title>
 <style>
-:root{--bg:#f6f3ec;--card:#fff;--ink:#17203d;--mut:#6b7185;--gold:#c99a3c;--ok:#2e9e5b;--ap:#e8b923;--ven:#d9534f;--line:#ddd6c6;--inp:#fffaf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10152a;--card:#1b2340;--ink:#f1ece0;--mut:#9aa2bd;--line:#2c3558;--inp:#232c4d}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#10152a;--card:#1b2340;--ink:#f1ece0;--mut:#9aa2bd;--line:#2c3558;--inp:#232c4d}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:14px}h1{font-size:20px;margin:0 0 10px}h1 span{color:var(--gold)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-select,input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
-.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 13px}
-.tabs button.on,.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-.fila{display:flex;gap:4px;align-items:center;margin:4px 0}.fila b{width:18px;color:var(--mut)}
-.seat{width:30px;height:34px;padding:0;font-size:12px;border:2px solid var(--ok);background:transparent;border-radius:6px}
-.seat.s{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seat.a{background:var(--ap);border-color:var(--ap);color:#3a2c00}.seat.v{background:var(--ven);border-color:var(--ven);color:#fff}
-.seat.sp{visibility:hidden;border-color:transparent}
-.tk{display:flex;border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}
-.tl{flex:1;min-width:0;background:#17203d;color:#f1ece0;padding:12px 14px;border-left:6px solid #c99a3c}
-.tt{color:#d4a853;font-size:11px;letter-spacing:2px;font-weight:700}
-.tn{font-size:20px;font-weight:800;margin:4px 0;overflow-wrap:anywhere}
-.m2{font-size:13px;opacity:.8}.tc{margin-top:8px;color:#d4a853;font-size:14px}
-.pend{margin-top:6px;font-size:12px;color:#ffd27a}
-.ts{width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed var(--line);padding:8px;text-align:center}
-.ts span{font-size:10px;color:var(--mut)}.ts b{font-size:22px;line-height:1.1}
-.qrbox{margin-top:8px;background:#fff;padding:6px;border-radius:8px;display:inline-block;line-height:0}
-.qrbox canvas,.qrbox img{display:block}
-.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin:6px 0}
-.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.g{display:grid;gap:8px;grid-template-columns:1fr 1fr}.g .full{grid-column:1/-1}
-label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
-.res{font-size:26px;font-weight:800;text-align:center;padding:16px;border-radius:12px;color:#fff;margin:10px 0}
-.VALIDO{background:#2e9e5b}.YA{background:#c0392b}.OTRA{background:#e07b24}.NO{background:#7a1f1f}.AP{background:#c9a21a}
-.msg{padding:8px 10px;border-radius:8px;background:var(--inp);border:1px solid var(--line);margin-bottom:10px}
-table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
-td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-.m{color:var(--mut);font-size:13px}
-.code{font-family:ui-monospace,Menlo,monospace;font-weight:700}
-.who{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.who button{flex:1 1 45%;padding:18px;font-size:16px;font-weight:600}
-.who button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#reader{margin-top:10px;border-radius:8px;overflow:hidden}
+:root{
+  --bg: linear-gradient(135deg, #17132b, #254d9d);
+  --card: #211b3b;
+  --ink: #f5f3ff;
+  --mut: #aaa3c7;
+  --line: #393153;
+  --inp: #2a2348;
+  --gold: #9b8cff;
+  --ok: #45b98a;
+  --ap: #e4b45c;
+  --ven: #e27686;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-attachment: fixed;
+  color: var(--ink) !important;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+.w { max-width: 760px; margin: 0 auto; padding: 14px; }
+h1 { font-size: 20px; margin: 0 0 10px; color: #fff; }
+h1 span { color: var(--gold); }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+select, input {
+  font: inherit; color: var(--ink); background: var(--inp);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; max-width: 100%;
+}
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+button {
+  font: inherit; cursor: pointer; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); border-radius: 8px; padding: 9px 13px;
+  transition: 0.2s;
+}
+button:hover { filter: brightness(1.2); }
+.tabs button.on, .pri { background: var(--gold); color: #17132b; border-color: var(--gold); font-weight: bold; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.fila { display: flex; gap: 4px; align-items: center; margin: 4px 0; }
+.fila b { width: 18px; color: var(--mut); }
+.seat {
+  width: 30px; height: 34px; padding: 0; font-size: 12px;
+  border: 2px solid var(--ok); background: transparent; color: var(--ok);
+  border-radius: 6px;
+}
+.seat.s { background: var(--gold); color: #17132b; border-color: var(--gold); font-weight: bold; }
+.seat.a { background: var(--ap); border-color: var(--ap); color: #3a2c00; font-weight: bold; }
+.seat.v { background: var(--ven); border-color: var(--ven); color: #fff; font-weight: bold; }
+.seat.sp { visibility: hidden; border-color: transparent; }
+
+/* Animaciones de los asientos */
+.seat {
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.seat:hover:not(:disabled) {
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 4px 10px rgba(155, 140, 255, 0.4);
+  z-index: 2;
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.seat.anim-pop {
+  animation: pop 0.3s ease;
+}
+
+.tk { display: flex; border-radius: 12px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.tl { flex: 1; min-width: 0; background: #17132b; color: #f1ece0; padding: 12px 14px; border-left: 6px solid var(--gold); }
+.tt { color: var(--gold); font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+.tn { font-size: 20px; font-weight: 800; margin: 4px 0; overflow-wrap: anywhere; }
+.m2 { font-size: 13px; opacity: .8; }
+.tc { margin-top: 8px; color: var(--gold); font-size: 14px; }
+.pend { margin-top: 6px; font-size: 12px; color: #ffd27a; }
+.ts { width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 2px dashed var(--line); padding: 8px; text-align: center; background: #1d1735; }
+.ts span { font-size: 10px; color: var(--mut); }
+.ts b { font-size: 22px; line-height: 1.1; color: var(--gold); }
+.leg { display: flex; gap: 12px; font-size: 12px; color: var(--mut); margin: 6px 0; justify-content: center; }
+.leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.g { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.g .full { grid-column: 1/-1; }
+label { font-size: 12px; color: var(--mut); display: block; margin-bottom: 2px; }
+.res { font-size: 26px; font-weight: 800; text-align: center; padding: 16px; border-radius: 12px; color: #fff; margin: 10px 0; }
+.VALIDO { background: #2e9e5b; } .YA { background: #c0392b; } .OTRA { background: #e07b24; } .NO { background: #7a1f1f; } .AP { background: #c9a21a; }
+.msg { padding: 8px 10px; border-radius: 8px; background: #2a2348; border: 1px solid var(--line); margin-bottom: 10px; color: #f5f3ff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; display: block; overflow-x: auto; }
+td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+.m { color: var(--mut); font-size: 13px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 16px; color: var(--gold); margin-top: 5px; display: block; }
+.who { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.who button { flex: 1 1 45%; padding: 18px; font-size: 16px; font-weight: 600; background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.who button:hover { background: var(--gold); color: #17132b; border-color: var(--gold); }
+#reader { margin-top: 10px; border-radius: 8px; overflow: hidden; }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head><body><div class="w">
 <h1>🎭 Puro <span>Drama</span> · Boletaje</h1>
@@ -106,27 +161,61 @@ function render(){
  if(msg)h+='<div class="msg">'+esc(msg)+'</div>';
  if(tab==='v')h+=vender(BM);else if(tab==='b')h+=boletos();else if(tab==='p')h+=puerta();else if(tab==='r')h+=resumen();else h+=funciones();
  $('app').innerHTML=h;
- if(tab==='b'){
-  B.filter(b=>b.fid===cur&&b.estado==='vendido').forEach(b=>{
-   const el=document.getElementById('qr_'+b.id);
-   if(el&&window.QRCode){el.innerHTML='';QRCode.toCanvas(el,b.code,{width:96,margin:1},()=>{})}
-  });
- }
  if(aid&&$(aid)){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
 }
 
 function vender(BM){
  if(!cur)return '<div class="card">Primero agrega una función en la pestaña Funciones.</div>';
  const n=sel.size,total=precio(n,form.tipo);
- let h='<div class="card"><div class="leg"><span><i style="border:2px solid var(--ok)"></i>Libre</span><span><i style="background:var(--ap)"></i>Apartado</span><span><i style="background:var(--ven)"></i>Vendido</span></div><div class="m" style="text-align:center;margin-bottom:6px">▼ ESCENARIO ▼</div>';
- h+=Object.entries(FILAS).map(([L,k])=>'<div class="fila"><b>'+L+'</b>'+(k===8?SP:'')+Array.from({length:k},(_,i)=>{const s=L+(i+1),b=BM[s],c=b?(b.estado==='vendido'?'v':'a'):(sel.has(s)?'s':'');return '<button class="seat '+c+'" data-act="seat" data-s="'+s+'">'+(i+1)+'</button>'}).join('')+(k===8?SP:'')+'</div>').join('')+'</div>';
- if(info&&BM[info]){const b=BM[info];h+='<div class="card"><b>Asiento '+esc(info)+'</b> · '+(b.estado==='vendido'?'Vendido':'Apartado')+'<br>'+esc(b.nombre)+(b.contacto?' · '+esc(b.contacto):'')+'<br><span class="m">Código:</span> <span class="code">'+esc(b.code)+'</span>'+(b.vendedor?'<br><span class="m">Vendió:</span> '+esc(b.vendedor):'')+(b.estado==='vendido'?' · '+esc(b.pago||'')+(b.entro?' · ya entró':''):'')+'<div class="bar" style="margin:8px 0 0">'+(b.estado==='apartado'?'<button class="pri" data-act="vend">Convertir en venta pagada</button>':(b.pago==='Pendiente'?'<button class="pri" data-act="pag">Marcar pagado</button>':''))+(conf?'<button data-act="lib2">Sí, liberar</button>':'<button data-act="lib">Liberar asiento</button>')+'</div></div>'}
- h+='<div class="card"><div class="g"><div class="full"><b>'+(n?[...sel].join(', '):'Toca los asientos libres para elegirlos')+'</b>'+(n?' · '+n+' boleto'+(n>1?'s':'')+' · '+money(total):'')+'</div>'
+ 
+ const obraActual = obras().find(o=>o.id===curO);
+ const nombreObra = obraActual ? obraActual.nombre : "Puro Drama";
+ const imgObra = obraActual && obraActual.imagen ? obraActual.imagen : null;
+ 
+ let h = '<div class="card">';
+ 
+ // Contenedor principal en dos columnas (Asientos a la izq, Póster a la der)
+ h += '<div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: flex-start;">';
+ 
+ // --- COLUMNA IZQUIERDA: ESCENARIO Y ASIENTOS ---
+ h += '<div style="flex: 1; min-width: 300px; max-width: 400px;">';
+ 
+ // 1. El escenario
+ h += '<div style="background: #bdc3c7; color: #2c3e50; padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; letter-spacing: 3px; font-size: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 15px;">ESCENARIO</div>';
+ 
+ // 2. La leyenda
+ h += '<div class="leg" style="justify-content: flex-start; margin-bottom: 15px;"><span><i style="border:2px solid var(--ok)"></i>Libre</span><span><i style="background:var(--ap)"></i>Apartado</span><span><i style="background:var(--ven)"></i>Vendido</span></div>';
+
+ // 3. Los asientos
+ h+=Object.entries(FILAS).map(([L,k])=>'<div class="fila"><b>'+L+'</b>'+(k===8?SP:'')+Array.from({length:k},(_,i)=>{const s=L+(i+1),b=BM[s],c=b?(b.estado==='vendido'?'v':'a'):(sel.has(s)?'s':'');return '<button class="seat '+c+'" data-act="seat" data-s="'+s+'">'+(i+1)+'</button>'}).join('')+(k===8?SP:'')+'</div>').join('');
+ 
+ h += '</div>'; // Cierra columna izquierda
+
+ // --- COLUMNA DERECHA: EL PÓSTER ---
+ h += '<div style="flex: 0 0 220px; text-align: center; margin-top: 20px;">';
+ h += '<div style="background: #2a2348; border-radius: 12px; border: 2px solid var(--line); overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.4); aspect-ratio: 2/3; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 13px; padding: 10px; text-align: center;">';
+ if(imgObra){
+   h += '<img src="'+esc(imgObra)+'" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display=\'none\'">';
+ } else {
+   h += '🖼️ [Sube un póster en Funciones]';
+ }
+ h += '</div>';
+ h += '<h3 style="font-family: Georgia, serif; font-size: 20px; color: var(--gold); margin-top: 12px; line-height: 1.2;">' + esc(nombreObra) + '</h3>';
+ h += '</div>'; // Cierra columna derecha
+
+ h += '</div>'; // Cierra contenedor flex
+
+ // Información del asiento seleccionado
+ if(info&&BM[info]){const b=BM[info];h+='<div class="card" style="margin-top: 20px;"><b>Asiento '+esc(info)+'</b> · '+(b.estado==='vendido'?'Vendido':'Apartado')+'<br>'+esc(b.nombre)+(b.contacto?' · '+esc(b.contacto):'')+'<br><span class="m">Código:</span> <span class="code">'+esc(b.code)+'</span>'+(b.vendedor?'<br><span class="m">Vendió:</span> '+esc(b.vendedor):'')+(b.estado==='vendido'?' · '+esc(b.pago||'')+(b.entro?' · ya entró':''):'')+'<div class="bar" style="margin:8px 0 0">'+(b.estado==='apartado'?'<button class="pri" data-act="vend">Convertir en venta pagada</button>':(b.pago==='Pendiente'?'<button class="pri" data-act="pag">Marcar pagado</button>':''))+(conf?'<button data-act="lib2">Sí, liberar</button>':'<button data-act="lib">Liberar asiento</button>')+'</div></div>'}
+ 
+ // Formulario de venta
+ h+='<div class="card" style="margin-top: 20px;"><div class="g"><div class="full"><b>'+(n?[...sel].join(', '):'Toca los asientos libres para elegirlos')+'</b>'+(n?' · '+n+' boleto'+(n>1?'s':'')+' · '+money(total):'')+'</div>'
  +'<div><label>Nombre</label><input id="f_nombre" data-f="nombre" value="'+esc(form.nombre)+'"></div><div><label>Contacto</label><input id="f_contacto" data-f="contacto" value="'+esc(form.contacto)+'"></div>'
  +'<div><label>Estatus de pago</label><select id="f_pago" data-f="pago">'+['Pagado','Pendiente'].map(o=>'<option'+(form.pago===o?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'
  +'<div><label>Método</label><select id="f_metodo" data-f="metodo">'+['Efectivo','Transferencia','Tarjeta'].map(o=>'<option'+(form.metodo===o?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'
  +'<div class="full"><label>Tipo de boleto</label><select id="f_tipo" data-f="tipo">'+[['General','General · '+money(PR.p1)+' (2 por '+money(PR.p2)+')'],['Estudiante','Estudiante · '+money(dsc(PR.est,PR.estU))],['Docente','Docente · '+money(dsc(PR.doc,PR.docU))]].map(o=>'<option value="'+o[0]+'"'+(form.tipo===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
- +'<button class="pri" data-act="vender">Vender</button><button data-act="apartar">Apartar</button></div></div>';
+ +'<button class="pri" data-act="vender">Vender</button><button data-act="apartar">Apartar</button></div></div></div>';
+ 
  return h;
 }
 
@@ -134,14 +223,14 @@ function boletos(){
  const q=bq.trim().toLowerCase(),f=fn(cur);
  const L=B.filter(b=>b.fid===cur&&b.estado==='vendido'&&(!q||(b.nombre||'').toLowerCase().includes(q)||b.code.toLowerCase().includes(q)||b.seat.toLowerCase()===q)).sort((a,b)=>a.seat.localeCompare(b.seat,'es',{numeric:true}));
  let h='<div class="card"><label>Buscar por nombre, asiento o código</label><input id="bq" data-act="bq" value="'+esc(bq)+'" style="width:100%"><p class="m">'+L.length+' boleto(s) vendido(s) en '+esc(f?f.nombre:'')+'.</p></div>';
- return h+L.map(b=>'<div class="tk"><div class="tl"><div class="tt">PURO DRAMA</div><div class="tn">'+esc(b.nombre)+'</div><div class="m2">'+esc(on(f))+esc(f?f.nombre:'')+(b.tipo&&b.tipo!=='General'?' · '+esc(b.tipo):'')+'</div><div class="tc code">'+esc(b.code)+'</div>'+(b.vendedor?'<div class="m2">Vendió: '+esc(b.vendedor)+'</div>':'')+(b.pago==='Pendiente'?'<div class="pend">Falta cobrar</div>':'')+'</div><div class="ts"><span>FILA</span><b>'+esc(b.seat[0])+'</b><span>ASIENTO</span><b>'+esc(b.seat.slice(1))+'</b><div class="qrbox" id="qr_'+esc(b.id)+'"></div></div></div>').join('');
+ return h+L.map(b=>'<div class="tk"><div class="tl"><div class="tt">PURO DRAMA</div><div class="tn">'+esc(b.nombre)+'</div><div class="m2">'+esc(on(f))+esc(f?f.nombre:'')+(b.tipo&&b.tipo!=='General'?' · '+esc(b.tipo):'')+'</div><div class="tc code">'+esc(b.code)+'</div>'+(b.vendedor?'<div class="m2">Vendió: '+esc(b.vendedor)+'</div>':'')+(b.pago==='Pendiente'?'<div class="pend">Falta cobrar</div>':'')+'</div><div class="ts"><span>FILA</span><b>'+esc(b.seat[0])+'</b><span>ASIENTO</span><b>'+esc(b.seat.slice(1))+'</b></div></div>').join('');
 }
 
 function puerta(){
  const q=codIn.trim().toUpperCase(),b=q&&B.find(x=>x.code===q);
  let k='',t='';
  if(q){if(!b){k='NO';t='NO EXISTE'}else if(b.estado!=='vendido'){k='AP';t='APARTADO, NO VENDIDO'}else if(b.fid!==cur){k='OTRA';t='OTRA FUNCIÓN'}else if(b.entro){k='YA';t='YA ENTRÓ'}else{k='VALIDO';t='VÁLIDO'}}
- let h='<div class="card"><label>Código del boleto</label><input id="cod" data-act="cod" value="'+esc(codIn)+'" style="width:100%;font-size:20px;text-align:center" autocomplete="off"><div class="bar" style="margin-top:8px"><button data-act="scan">📷 Escanear QR</button></div><div id="reader"></div>';
+ let h='<div class="card"><label>Código del boleto</label><input id="cod" data-act="cod" value="'+esc(codIn)+'" style="width:100%;font-size:20px;text-align:center" autocomplete="off">';
  if(q)h+='<div class="res '+k+'">'+t+'</div>';
  if(b)h+='<div>'+esc(b.nombre)+' · asiento <b>'+esc(b.seat)+'</b> · '+esc((fn(b.fid)||{}).nombre||'')+(b.vendedor?' · vendió '+esc(b.vendedor):'')+(b.pago==='Pendiente'?'<br><b>Falta cobrar este boleto.</b>':'')+'</div>'+(k==='VALIDO'?'<div class="bar" style="margin-top:10px"><button class="pri" data-act="entra" data-id="'+esc(b.id)+'">Marcar entrada</button></div>':'');
  return h+'</div>';
@@ -167,13 +256,23 @@ function obrasCard(){
 }
 
 function funciones(){
- return obrasCard()+'<div class="card"><label>Nueva función en la obra elegida (ej. Vie 12 dic · 8 pm)</label><div class="bar"><input id="nf" style="flex:1"><button class="pri" data-act="addf">Agregar</button></div>'+F.filter(f=>(f.obra||'')===(curO||'')).map(f=>{const c=B.filter(b=>b.fid===f.id).length;const puede=isAdmin();return '<div class="bar" style="margin:6px 0;justify-content:space-between"><span>'+f.n+'. '+esc(f.nombre)+' <span class="m">('+c+' lugares ocupados)</span></span>'+(puede?(delf===f.id?'<span><button data-act="delyes" data-id="'+esc(f.id)+'">Sí, eliminar</button> <button data-act="delno">Cancelar</button></span>':'<button data-act="delf" data-id="'+esc(f.id)+'">Eliminar</button>'):'')+'</div>'+(delf===f.id?'<div class="msg">Se borrará esta función y sus boletos.</div>':'')}).join('')+'</div>'+precios();
+ const obraAct = obras().find(o=>o.id===curO);
+ const imgActual = obraAct && obraAct.imagen ? obraAct.imagen : '';
+ 
+ return obrasCard()
+ +'<div class="card"><b>Póster de la obra</b><p class="m">Pega el enlace (URL) de la imagen de la obra actual.</p><div class="bar"><input id="img_url" style="flex:1" placeholder="https://ejemplo.com/foto.jpg" value="'+esc(imgActual)+'"><button class="pri" data-act="saveimg">Guardar imagen</button></div></div>'
+ +'<div class="card"><label>Nueva función en la obra elegida (ej. Vie 12 dic · 8 pm)</label><div class="bar"><input id="nf" style="flex:1"><button class="pri" data-act="addf">Agregar</button></div>'+F.filter(f=>(f.obra||'')===(curO||'')).map(f=>{const c=B.filter(b=>b.fid===f.id).length;const puede=isAdmin();return '<div class="bar" style="margin:6px 0;justify-content:space-between"><span>'+f.n+'. '+esc(f.nombre)+' <span class="m">('+c+' lugares ocupados)</span></span>'+(puede?(delf===f.id?'<span><button data-act="delyes" data-id="'+esc(f.id)+'">Sí, eliminar</button> <button data-act="delno">Cancelar</button></span>':'<button data-act="delf" data-id="'+esc(f.id)+'">Eliminar</button>'):'')+'</div>'+(delf===f.id?'<div class="msg">Se borrará esta función y sus boletos.</div>':'')}).join('')+'</div>'+precios();
 }
 
 // ====== GUARDAR EN FIRESTORE ======
 async function guardar(estado){
  const f=fn(cur),seats=[...sel],n=seats.length;
  if(!f||!n||!form.nombre.trim()){msg='Elige asientos y escribe el nombre.';return render()}
+ 
+ // Animación pop en el botón de vender
+ const btnVender = document.querySelector('[data-act="vender"]');
+ if(btnVender) { btnVender.classList.add('anim-pop'); setTimeout(()=>btnVender.classList.remove('anim-pop'), 300); }
+
  const per=precio(n,form.tipo)/n,fails=[];last=[];
  for(const s of seats){
   const ref=doc(db,'boletos',cur+'_'+s);
@@ -196,20 +295,6 @@ async function guardar(estado){
 async function upd(id,data){try{await setDoc(doc(db,'boletos',id),data,{merge:true})}catch(e){msg='No se pudo guardar: '+(e.message||e)}render()}
 
 // ====== EVENTOS DE CLICS ======
-let scanner=null;
-async function startScan(){
- if(!window.Html5Qrcode){msg='Escáner no disponible.';return render()}
- try{
-  if(scanner){await scanner.stop().catch(()=>{});scanner=null}
-  scanner=new Html5Qrcode('reader');
-  await scanner.start({facingMode:'environment'},{fps:10,qrbox:220},(txt)=>{
-   codIn=txt.trim().toUpperCase();
-   scanner.stop().then(()=>{scanner=null}).catch(()=>{});
-   render();
-  },()=>{});
- }catch(e){msg='No se pudo abrir la cámara: '+(e.message||e)+' (requiere HTTPS)';render()}
-}
-
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){form[t.dataset.f]=t.value;if(t.dataset.f==='tipo')render()}else if(t.dataset.act==='cod'){codIn=t.value;render()}else if(t.dataset.act==='bq'){bq=t.value;render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='obra'){curO=t.value;cur=null;fix();sel=new Set();info=null;render()}else if(t.dataset.act==='fun'){cur=t.value;sel=new Set();info=null;render()}});
 
@@ -218,14 +303,21 @@ document.addEventListener('click',async e=>{
  if(a==='soy'){quien=t.dataset.n;localStorage.setItem('pd_quien',quien);render();return}
  else if(a==='cambiarchi'){quien='';localStorage.removeItem('pd_quien');render();return}
  else if(a==='tab'){tab=t.dataset.t;conf=false}
- else if(a==='seat'){const s=t.dataset.s,b=B.find(x=>x.id===cur+'_'+s);conf=false;if(b&&b.estado){info=s}else{info=null;sel.has(s)?sel.delete(s):sel.add(s)}}
+ else if(a==='seat'){
+   const s=t.dataset.s,b=B.find(x=>x.id===cur+'_'+s);conf=false;
+   if(b&&b.estado){info=s}else{info=null;sel.has(s)?sel.delete(s):sel.add(s)}
+   // Efecto Pop al hacer clic
+   if(!b || !b.estado) {
+       t.classList.add('anim-pop');
+       setTimeout(() => t.classList.remove('anim-pop'), 300);
+   }
+ }
  else if(a==='vender')return guardar('vendido');else if(a==='apartar')return guardar('apartado');
  else if(a==='vend')return upd(cur+'_'+info,{estado:'vendido',pago:'Pagado'});
  else if(a==='pag')return upd(cur+'_'+info,{pago:'Pagado'});
  else if(a==='lib')conf=true;
  else if(a==='lib2'){conf=false;const id=cur+'_'+info;info=null;try{await deleteDoc(doc(db,'boletos',id))}catch(x){msg='No se pudo liberar.'}}
  else if(a==='entra'){const r=doc(db,'boletos',t.dataset.id);const g=await getDoc(r);if(g.exists()&&g.data().entro)msg='Este boleto ya había entrado.';else return upd(t.dataset.id,{entro:true,entroTs:Date.now()})}
- else if(a==='scan')return startScan();
  else if(a==='addo'){const v=$('no').value.trim();if(!v){msg='Escribe el nombre de la obra.'}else{const id='o'+Date.now().toString(36);try{await setDoc(doc(db,'obras',id),{nombre:v,n:Date.now()});curO=id;cur=null;fix();sel=new Set();info=null}catch(x){msg='No se pudo agregar la obra.'}}}
  else if(a==='delo'){if(!isAdmin()){msg='Solo '+ADMIN+' puede eliminar.'}else delo=t.dataset.id}
  else if(a==='delono'){delo=null}
@@ -233,6 +325,7 @@ document.addEventListener('click',async e=>{
  else if(a==='delf'){if(!isAdmin()){msg='Solo '+ADMIN+' puede eliminar.'}else delf=t.dataset.id}
  else if(a==='delno'){delf=null}
  else if(a==='delyes'){if(!isAdmin()){msg='Solo '+ADMIN+' puede eliminar.'}else{const id=t.dataset.id;delf=null;try{for(const b of B.filter(x=>x.fid===id))await deleteDoc(doc(db,'boletos',b.id));await deleteDoc(doc(db,'funciones',id));msg='Función eliminada.'}catch(x){msg='No se pudo eliminar.'}}}
+ else if(a==='saveimg'){if(!isAdmin()){msg='Solo '+ADMIN+' puede cambiar la imagen.'}else{const url=$('img_url').value.trim();try{if(curO)await setDoc(doc(db,'obras',curO),{imagen:url},{merge:true});msg='Imagen guardada.'}catch(x){msg='No se pudo guardar la imagen.'}}}
  else if(a==='savepr'){if(!isAdmin()){msg='Solo '+ADMIN+' puede cambiar precios.'}else{const g=i=>$(i).value,num=i=>Math.max(0,+g(i)||0);try{const pv={p1:num('pr_p1'),p2:num('pr_p2'),est:num('pr_est'),estU:g('pr_estU'),doc:num('pr_doc'),docU:g('pr_docU')};if(curO)await setDoc(doc(db,'obras',curO),{pr:pv},{merge:true});else await setDoc(doc(db,'ajustes','precios'),pv,{merge:true});msg='Precios guardados.'}catch(x){msg='No se pudieron guardar los precios.'}}}
  else if(a==='addf'){const v=$('nf').value.trim();if(curO===null){msg='Primero crea una obra.'}else if(!v){msg='Escribe el nombre de la función.'}else{const n=Math.max(CN,F.reduce((m,f)=>Math.max(m,f.n),0))+1;try{await setDoc(doc(db,'funciones','f'+n),{n,nombre:v,obra:curO||''});await setDoc(doc(db,'ajustes','contador'),{n},{merge:true});cur=cur||'f'+n}catch(x){msg='No se pudo agregar.'}}}
  render();
